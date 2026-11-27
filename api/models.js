@@ -143,12 +143,13 @@ function computeWeights(keys, lat, lon) {
 
 // ── Open-Meteo fetch ──────────────────────────────────────────────────────────
 
-async function fetchModel(lat, lon, apiId, maxDays) {
+async function fetchModel(lat, lon, apiId, maxDays, elevation) {
   const params = new URLSearchParams({
     latitude: String(lat), longitude: String(lon),
     hourly: HOURLY_VARS, timezone: 'auto',
     forecast_days: String(maxDays), models: apiId,
   })
+  if (elevation != null && !isNaN(elevation)) params.set('elevation', String(elevation))
   const r = await fetch(`${OPEN_METEO}?${params}`, { headers: { 'User-Agent': UA } })
   if (!r.ok) throw new Error(`HTTP ${r.status}`)
   const j = await r.json()
@@ -299,6 +300,9 @@ export default async function handler(request) {
   if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180)
     return json({ error: 'lat must be −90…90, lon must be −180…180' }, 400)
 
+  const elevStr  = searchParams.get('elevation')
+  const elevation = elevStr != null ? parseFloat(elevStr) : null
+
   // ── Fetch & assemble ──────────────────────────────────────────────────────
   try {
     const modelList = selectModels(lat, lon)
@@ -306,7 +310,7 @@ export default async function handler(request) {
 
     await Promise.all(
       modelList.map(async ({ key, apiId, maxDays }) => {
-        try   { results[key] = await fetchModel(lat, lon, apiId, maxDays) }
+        try   { results[key] = await fetchModel(lat, lon, apiId, maxDays, elevation) }
         catch { results[key] = null }
       })
     )
@@ -324,7 +328,7 @@ export default async function handler(request) {
     return json({
       meta: {
         timestamp:  new Date().toISOString(),
-        location:   { lat, lon },
+        location:   { lat, lon, ...(elevation != null && !isNaN(elevation) ? { elevation } : {}) },
         powered_by: 'Open-Meteo (open-meteo.com)',
         docs:       'https://meteomodels.vercel.app/api/models?lat=LAT&lon=LON',
         observation_endpoint: `/api/observation?lat=${lat}&lon=${lon}`,

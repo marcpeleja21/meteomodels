@@ -752,17 +752,19 @@ async function selectLocation(loc: GeocodingResult) {
     if (tag) tag.className = `lm-tag ${ok ? 'ok' : 'err'}`
   }
 
-  // Fetch weather, AQI, current obs, alerts and elevation in parallel
-  const [wxData, aqiData, obsData, alertsData, elevation] = await Promise.all([
-    fetchAllModels(loc.latitude, loc.longitude, getActiveModels(), onProgress),
+  // Resolve elevation before fetching models so the lapse-rate correction is applied
+  if (loc.elevation == null) {
+    const fetched = await fetchElevation(loc.latitude, loc.longitude)
+    if (fetched != null) loc.elevation = fetched
+  }
+
+  // Fetch weather, AQI, current obs and alerts in parallel
+  const [wxData, aqiData, obsData, alertsData] = await Promise.all([
+    fetchAllModels(loc.latitude, loc.longitude, getActiveModels(), onProgress, loc.elevation),
     fetchAqi(loc.latitude, loc.longitude),
     fetchCurrentObs(loc.latitude, loc.longitude),
     fetchAlerts(loc.latitude, loc.longitude, loc.country_code, loc, state.lang),
-    loc.elevation == null ? fetchElevation(loc.latitude, loc.longitude) : Promise.resolve(null),
   ])
-
-  // Attach elevation to loc so locBar and localStorage both include it
-  if (elevation != null) loc.elevation = elevation
 
   state.wxData     = wxData
   state.aqiData    = aqiData

@@ -55,9 +55,10 @@ export async function fetchWeatherModel(
   lat: number,
   lon: number,
   modelId: string,
-  maxDays = 7
+  maxDays = 7,
+  elevation?: number | null
 ): Promise<OpenMeteoResponse> {
-  const commonParams = {
+  const commonParams: Record<string, string> = {
     latitude:      String(lat),
     longitude:     String(lon),
     hourly:        HOURLY_VARS,
@@ -65,6 +66,7 @@ export async function fetchWeatherModel(
     timezone:      'auto',
     forecast_days: String(maxDays),
   }
+  if (elevation != null && !isNaN(elevation)) commonParams.elevation = String(elevation)
 
   async function doFetch(withModel: boolean): Promise<OpenMeteoResponse> {
     const params = new URLSearchParams(
@@ -119,7 +121,8 @@ export async function fetchAllModels(
   lat: number,
   lon: number,
   models: Array<{ key: string; apiId: string | null; avail: boolean; mb?: boolean; maxDays?: number }>,
-  onProgress: (key: string, ok: boolean) => void
+  onProgress: (key: string, ok: boolean) => void,
+  elevation?: number | null
 ): Promise<Record<string, OpenMeteoResponse | null>> {
   const results: Record<string, OpenMeteoResponse | null> = {}
 
@@ -128,7 +131,7 @@ export async function fetchAllModels(
       .filter(m => m.avail && m.apiId && !m.mb)
       .map(async m => {
         try {
-          results[m.key] = await fetchWeatherModel(lat, lon, m.apiId!, m.maxDays ?? 7)
+          results[m.key] = await fetchWeatherModel(lat, lon, m.apiId!, m.maxDays ?? 7, elevation)
           onProgress(m.key, true)
         } catch {
           results[m.key] = null
