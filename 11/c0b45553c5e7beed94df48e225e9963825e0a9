@@ -1,0 +1,19 @@
+public/meteorafels.html
+  s_1c1337c690f3cd::t_c037dd5906a556 1885
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "11c0b45553c5e7beed94df48e225e9963825e0a9",
+  "prompts": {},
+  "sessions": {
+    "s_1c1337c690f3cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9206f45c-1e40-49eb-acb9-30716dba8a7a",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "marcpeleja21 <marcpeleja@hotmail.com>"
+    }
+  }
+}
