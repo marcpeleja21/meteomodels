@@ -1882,7 +1882,7 @@ async function loadForecast() {
   ]
 
   const makeUrl = (id, days) => {
-    const p = new URLSearchParams({ latitude: LAT, longitude: LON, hourly: HOURLY, daily: DAILY, models: id, forecast_days: String(days), timezone: 'auto' })
+    const p = new URLSearchParams({ latitude: LAT, longitude: LON, elevation: '630', hourly: HOURLY, daily: DAILY, models: id, forecast_days: String(days), timezone: 'auto' })
     return `https://api.open-meteo.com/v1/forecast?${p}`
   }
 
