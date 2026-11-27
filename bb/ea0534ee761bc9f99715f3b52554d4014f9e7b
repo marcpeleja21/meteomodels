@@ -1,0 +1,26 @@
+src/main.ts
+  s_1c1337c690f3cd::t_707a20b1dbccdb 755-763
+api/models.js
+  s_1c1337c690f3cd::t_e0a1528d8de51f 303-305,313
+  s_1c1337c690f3cd::t_5f57b64e413445 331
+  s_1c1337c690f3cd::t_8dc671a0e38f36 146,152
+src/api/openmeteo.ts
+  s_1c1337c690f3cd::t_5b4287f48e1d00 58-59,61,69
+  s_1c1337c690f3cd::t_514c5ab90edc9b 124-125,134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bbea0534ee761bc9f99715f3b52554d4014f9e7b",
+  "prompts": {},
+  "sessions": {
+    "s_1c1337c690f3cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9206f45c-1e40-49eb-acb9-30716dba8a7a",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "marcpeleja21 <marcpeleja@hotmail.com>"
+    }
+  }
+}
