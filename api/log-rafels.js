@@ -78,8 +78,9 @@ export default async function handler(req) {
         temp_avg:  rnd1(s.metric?.tempAvg),
         humidity:  s.humidityAvg != null ? Math.round(s.humidityAvg) : s.humidity != null ? Math.round(s.humidity) : null,
         precip:    rnd1(s.metric?.precipTotal != null ? s.metric.precipTotal * RAIN_GAIN : null),
-        wind_high: rnd1(s.metric?.windspeedHigh ?? s.metric?.windSpeedHigh ?? s.metric?.windGustHigh
-                        ?? s.windspeedHigh ?? s.windGustHigh),
+        // Strongest gust of the day ("Ratxa més forta"); sustained speed only as a fallback
+        wind_high: rnd1(s.metric?.windgustHigh ?? s.metric?.windGustHigh ?? s.metric?.windspeedHigh
+                        ?? s.metric?.windSpeedHigh ?? s.windgustHigh ?? s.windGustHigh ?? s.windspeedHigh),
       }))
       .filter(r => r.obs_date)
 
