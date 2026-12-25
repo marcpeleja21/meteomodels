@@ -37,7 +37,7 @@ function summaryToRow(s) {
     temp_avg:  rnd1(s.metric?.tempAvg),
     humidity:  s.humidityAvg != null ? Math.round(s.humidityAvg) : null,
     precip:    rnd1(s.metric?.precipTotal != null ? s.metric.precipTotal * RAIN_GAIN : null),
-    wind_high: rnd1(s.metric?.windspeedHigh ?? s.metric?.windSpeedHigh ?? s.metric?.windGustHigh),
+    wind_high: rnd1(s.metric?.windgustHigh ?? s.metric?.windGustHigh ?? s.metric?.windspeedHigh ?? s.metric?.windSpeedHigh),
   }
 }
 
