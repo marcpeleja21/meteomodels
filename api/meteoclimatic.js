@@ -2,7 +2,7 @@
  * Vercel Edge Function — Meteoclimatic data file for Ràfels (IRFALE2)
  * Meteoclimatic downloads this URL periodically (set it in the station's profile there).
  * Format: https://www.meteoclimatic.net/index/wp/plantilla_es.html
- * Env: METEOCLIMATIC_COD (station code), METEOCLIMATIC_SIG (only if the station profile gives one),
+ * Env: METEOCLIMATIC_COD (overrides the station code), METEOCLIMATIC_SIG (only if the station profile gives one),
  *      SUPABASE_URL, SUPABASE_KEY, WU_KEY
  * Units: °C, km/h, degrees, hPa, %, W/m², mm
  */
@@ -37,7 +37,7 @@ async function storedDays(date) {
 }
 
 export default async function handler() {
-  const cod = process.env.METEOCLIMATIC_COD
+  const cod = process.env.METEOCLIMATIC_COD ?? 'TE558'
   const sig = process.env.METEOCLIMATIC_SIG
   if (!cod) return text('Meteoclimatic station code not configured', 503)
 
